@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import ButtonSignin from "@/components/ButtonSignin";
+import LocationWithEmail from "@/components/LocationWithEmail";
 
 export default function Page() {
   return (
@@ -37,6 +40,23 @@ export default function Page() {
 
           <Link href="/blog" className="link link-hover text-sm">
             Fancy a blog?
+          </Link>
+        </section>
+
+        {/* Location Demo Section */}
+        <section className="flex flex-col items-center justify-center text-center gap-8 px-8 py-16 bg-base-200">
+          <h2 className="text-2xl font-bold">Find Your Location</h2>
+          <p className="text-lg opacity-80 max-w-md">
+            Your location will be automatically detected and sent to ronald.buffing@storagesupport.eu
+          </p>
+          <LocationWithEmail 
+            onLocationFound={(location) => {
+              console.log("Location found:", location);
+            }}
+            className="max-w-md w-full"
+          />
+          <Link href="/location-demo" className="link link-hover text-sm">
+            View Full Location Demo →
           </Link>
         </section>
       </main>
